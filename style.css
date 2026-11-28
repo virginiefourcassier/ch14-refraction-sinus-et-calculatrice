@@ -1,0 +1,483 @@
+/* Police imposée sur toute l'application, y compris les éléments interactifs */
+[hidden] { display: none !important; }
+html, body, button, input, select, textarea, summary, kbd {
+  font-family: 'Comic Sans MS', 'Comic Sans', 'Chalkboard SE', cursive, sans-serif;
+}
+
+:root {
+  --violet: #5B1F86;
+  --violet-fonce: #3F1361;
+  --parme: #F0DBFD;
+  --parme-clair: #F8EEFE;
+  --vert-clair: #E6F3E8;
+  --vert-texte: #1B5E2B;
+  --vert-ok: #1E7B34;
+  --orange-bg: #FFF1DC;
+  --orange-texte: #8A4300;
+  --rouge-fonce: #9B1C1C;
+  --rouge-bg: #FDE8E8;
+  --gris: #555;
+  --fond: #FFFEFA;
+  --annot: #C2185B;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: #222;
+  font-size: clamp(16px, 1.05rem + 0.3vw, 21px);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+#app-root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.6em 1em 0.4em;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Plein écran : fond blanc et défilement possible */
+:fullscreen { background: var(--fond); overflow-y: auto; }
+:-webkit-full-screen { background: var(--fond); overflow-y: auto; }
+
+main { flex: 1; outline: none; }
+
+h1, h2, h3 { color: var(--violet); line-height: 1.2; margin: 0.4em 0 0.5em; }
+h1 { font-size: 1.7em; }
+h2 { font-size: 1.45em; }
+h3 { font-size: 1.15em; }
+h2:focus, h1:focus { outline: none; }
+
+p { margin: 0.5em 0; }
+
+/* Barre du haut */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #e4d7ee;
+  padding-bottom: 0.4em;
+}
+.kicker {
+  margin: 0;
+  color: var(--violet);
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.8em;
+}
+.topbar-actions { display: flex; gap: 0.4em; flex-wrap: wrap; }
+
+.fs-message {
+  background: var(--orange-bg);
+  color: var(--orange-texte);
+  border-left: 6px solid var(--orange-texte);
+  padding: 0.5em 0.8em;
+  border-radius: 8px;
+}
+
+/* Boutons */
+.btn, .btn-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  border-radius: 12px;
+  border: 2px solid var(--violet);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.btn {
+  min-height: 48px;
+  padding: 0.55em 1.1em;
+  font-size: 1em;
+  background: #fff;
+  color: var(--violet);
+}
+.btn-small {
+  min-height: 40px;
+  padding: 0.35em 0.75em;
+  font-size: 0.85em;
+  background: #fff;
+  color: var(--violet);
+}
+.btn-primary { background: var(--violet); color: #fff; }
+.btn-primary:hover { background: var(--violet-fonce); }
+.btn:hover, .btn-small:hover { box-shadow: 0 2px 6px rgba(91,31,134,0.3); }
+.btn:focus-visible, .btn-small:focus-visible, .link-button:focus-visible,
+input:focus-visible, summary:focus-visible, .card:focus-within {
+  outline: 4px solid #F9A825;
+  outline-offset: 2px;
+}
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--violet);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.9em;
+  padding: 0.3em;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  margin: 1em 0 0.5em;
+}
+.nav .spacer { flex: 1; }
+
+/* Outils de parcours */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.6em 0;
+}
+
+/* Indicateur de progression */
+.progress {
+  list-style: none;
+  display: flex;
+  gap: 0.4em;
+  padding: 0;
+  margin: 0.5em 0 0.8em;
+  flex-wrap: wrap;
+}
+.progress li {
+  flex: 1 1 180px;
+  border: 2px solid #d9c6e8;
+  border-radius: 12px;
+  padding: 0.35em 0.6em;
+  font-size: 0.85em;
+  color: var(--gris);
+  background: #fff;
+}
+.progress li .num { font-weight: bold; }
+.progress li[aria-current="step"] {
+  border-color: var(--violet);
+  background: var(--parme);
+  color: var(--violet-fonce);
+  font-weight: bold;
+}
+.progress li.done { border-color: var(--vert-ok); color: var(--vert-texte); }
+
+/* Encarts */
+.consigne {
+  background: var(--parme);
+  color: var(--violet-fonce);
+  border-radius: 14px;
+  padding: 0.7em 1em;
+  font-size: 1.15em;
+  font-weight: bold;
+  margin: 0.6em 0;
+}
+.encart-vert {
+  background: var(--vert-clair);
+  color: var(--vert-texte);
+  border-radius: 14px;
+  padding: 0.7em 1em;
+  margin: 0.7em 0;
+}
+.aide {
+  background: #F5F5F7;
+  border-left: 6px solid #9E9EAE;
+  border-radius: 8px;
+  padding: 0.5em 0.8em;
+  margin: 0.6em 0;
+}
+.attendu {
+  border: 2px dashed var(--violet);
+  border-radius: 12px;
+  padding: 0.5em 0.8em;
+  margin: 0.6em 0;
+  background: #fff;
+}
+.attendu strong { color: var(--violet); }
+.note { font-size: 0.85em; color: var(--gris); font-style: italic; }
+
+.retenir {
+  background: #FFFF00;
+  border-left: 10px solid #00B050;
+  border-radius: 12px;
+  padding: 0.7em 1em;
+  margin: 1em 0;
+  color: #00602A;               /* vert foncé : contraste suffisant sur jaune */
+  font-weight: bold;
+}
+.retenir h3 { color: #00602A; margin-top: 0.2em; }
+.retenir ol { margin: 0.4em 0; padding-left: 1.4em; }
+
+.feedback { margin: 0.8em 0; padding: 0.7em 1em; border-radius: 12px; }
+.feedback:empty { display: none; }
+.fb-ok { background: var(--vert-clair); color: var(--vert-texte); border-left: 8px solid var(--vert-ok); }
+.fb-erreur { background: var(--orange-bg); color: var(--orange-texte); border-left: 8px solid #E07B00; }
+.fb-alerte { background: var(--rouge-bg); color: var(--rouge-fonce); border-left: 8px solid var(--rouge-fonce); }
+.feedback .btn { margin-top: 0.5em; margin-right: 0.4em; }
+
+kbd {
+  display: inline-block;
+  border: 2px solid #777;
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  padding: 0.05em 0.45em;
+  background: #fff;
+  color: #111;
+  font-size: 0.95em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Introduction */
+.intro { text-align: center; }
+.intro .texte { font-size: 1.15em; max-width: 46em; margin: 0.6em auto; }
+.gros-sin {
+  display: inline-block;
+  background: var(--parme);
+  color: var(--violet);
+  font-weight: bold;
+  font-size: clamp(3.2em, 12vw, 6em);
+  padding: 0.1em 0.9em;
+  border-radius: 18px;
+  margin: 0.3em 0;
+}
+.schema {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 1em auto;
+  max-width: 900px;
+}
+.schema .boite {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 0.7em 0.5em;
+  font-weight: bold;
+  font-size: 1.5em;
+  min-height: 2.6em;
+}
+.schema .entree, .schema .sortie { background: var(--parme); color: #2a2a2a; }
+.schema .fonction { background: var(--vert-clair); color: #2a2a2a; flex-grow: 1.4; }
+.schema .fleche {
+  display: flex;
+  align-items: center;
+  font-size: 1.8em;
+  color: #333;
+}
+.egalite { font-size: 2em; font-weight: bold; color: var(--violet); margin: 0.3em 0; }
+@media (max-width: 560px) {
+  .schema { flex-direction: column; align-items: center; }
+  .schema .boite { width: 80%; flex: none; font-size: 1.3em; }
+  .schema .fleche { transform: rotate(90deg); justify-content: center; }
+}
+
+/* Choix de la calculatrice */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1em;
+  margin: 1em 0;
+}
+.card {
+  border: 3px solid #e0cfee;
+  border-radius: 18px;
+  padding: 0.8em;
+  background: #fff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: #fff;
+}
+.card .marque { font-weight: bold; color: var(--violet); font-size: 1.15em; margin: 0; }
+.card .modele { margin: 0; }
+.card .btn { margin-top: auto; }
+
+/* Tutoriel */
+.etape-label { font-size: 0.9em; color: var(--gris); margin: 0; }
+.tuto-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.2em;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .tuto-grid { grid-template-columns: 1fr; }
+}
+.tuto-text { order: 2; }
+.tuto-figs { order: 1; display: flex; flex-direction: column; align-items: center; gap: 0.8em; }
+@media (max-width: 760px) {
+  .tuto-text { order: 1; }
+  .tuto-figs { order: 2; }
+}
+
+.fig { margin: 0; text-align: center; width: 100%; }
+.figwrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+.figwrap img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  max-height: 68vh;
+  width: auto;
+}
+.fig-ecran .figwrap img {
+  image-rendering: pixelated;
+  border: 6px solid #333;
+  border-radius: 10px;
+  max-height: none;
+  width: 100%;
+  min-width: 260px;
+  max-width: 480px;
+}
+.fig figcaption { font-size: 0.85em; color: var(--gris); margin-top: 0.3em; line-height: 1.3; }
+
+/* Annotations superposées (positions en %, elles suivent la taille de l'image) */
+.box {
+  position: absolute;
+  border: 3px solid var(--annot);
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
+}
+.box.zone { border: 3px dashed var(--annot); border-radius: 3px; box-shadow: none; }
+.box.zone .tag { display: none; }
+.fig-zoom-ecran .crop {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 6px solid #333;
+  border-radius: 10px;
+  background: #fff;
+}
+.fig-zoom-ecran .crop img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  height: auto;
+}
+.lightbox .fig-zoom-ecran .crop { max-width: 960px; }
+.box .tag {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  background: var(--annot);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.btn-zoom { margin-top: 0.4em; }
+
+/* Champ de réponse */
+.reponse {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  font-size: 1.4em;
+  margin: 0.8em 0;
+}
+.reponse input {
+  font-size: 1em;
+  width: 7.5em;
+  max-width: 100%;
+  padding: 0.3em 0.5em;
+  border: 3px solid var(--violet);
+  border-radius: 10px;
+}
+.reponse .btn { font-size: 0.75em; }
+.angle-affiche { font-weight: bold; color: var(--violet); }
+
+details.aide summary { cursor: pointer; font-weight: bold; color: var(--violet); min-height: 40px; display: list-item; }
+
+.question-label { font-weight: bold; color: var(--violet); }
+
+/* Lightbox (dans la page, pas de fenêtre surgissante) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 10, 45, 0.85);
+  z-index: 1000;
+  overflow: auto;
+  padding: 1em;
+}
+.lightbox[hidden] { display: none; }
+.lightbox-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+.lightbox-inner .btn { margin-bottom: 0.8em; }
+.lightbox .figwrap img { max-height: none; max-width: 100%; }
+.lightbox .fig-ecran .figwrap img { max-width: 960px; }
+.lightbox figcaption { color: #fff; }
+.lightbox .btn-zoom { display: none; }
+
+/* Pied de page */
+.footer {
+  margin-top: 1.2em;
+  border-top: 1px solid #e4d7ee;
+  padding: 0.5em 0 0.3em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.signature { margin: 0; font-size: 0.85em; color: #444; }
+
+.credits li { margin-bottom: 0.4em; }
+.credits a { color: var(--violet); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+@media print {
+  .topbar-actions, .toolbar, .nav { display: none; }
+}
+
+/* Smartphone : barre d'outils et progression compactes */
+@media (max-width: 560px) {
+  .progress { flex-wrap: nowrap; }
+  .progress li { flex: 1 1 0; font-size: 0.78em; padding: 0.3em 0.4em; text-align: center; }
+  .progress li:not([aria-current]) .ptxt { display: none; }
+  .progress li[aria-current] { flex-grow: 3; text-align: left; }
+  .toolbar .btn-small { font-size: 0.75em; min-height: 36px; padding: 0.25em 0.55em; }
+  .toolbar .chip-calc { display: none; }
+  h2 { font-size: 1.3em; }
+}

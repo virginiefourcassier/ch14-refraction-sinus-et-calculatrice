@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprends à utiliser la fonction sinus de ta calculatrice</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app-root">
+  <header class="topbar">
+    <p class="kicker">Physique-chimie · Seconde</p>
+    <div class="topbar-actions">
+      <button type="button" id="btn-fullscreen" class="btn-small">⛶ Plein écran</button>
+      <a id="link-newtab" class="btn-small" href="#" target="_blank" rel="noopener" hidden>↗ Ouvrir dans un nouvel onglet</a>
+    </div>
+  </header>
+  <p id="fs-message" class="fs-message" role="status" hidden></p>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <p class="signature">Virginie Fourcassier, lycée Pierre de Fermat. Toulouse.</p>
+    <button type="button" id="btn-credits" class="link-button">Sources et crédits</button>
+  </footer>
+</div>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image agrandie">
+  <div class="lightbox-inner">
+    <button type="button" id="lightbox-close" class="btn btn-primary">✕ Fermer l'image</button>
+    <div id="lightbox-content"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
